@@ -1,7 +1,7 @@
-SRC_FILES = main.c message.c
+SRC_FILES = $(shell ls *.c)
 OBJ_FILES = $(SRC_FILES:%.c=%.o)
 
-$(info $(OBJ_FILES))
+$(info $(SRC_FILES) $(OBJ_FILES))
 
 test: $(OBJ_FILES)
 	gcc $^ -o $@
