@@ -1,17 +1,16 @@
-SRC_FILES = $(shell ls *.c)
+SRC_FILES = $(shell find -name "*.c")
 OBJ_FILES = $(SRC_FILES:%.c=%.o)
 
 $(info $(SRC_FILES) $(OBJ_FILES))
+
+all: test
+	@./test
 
 test: $(OBJ_FILES)
 	gcc $^ -o $@
 
 %.o: %.c
-	gcc -c $^
-
-run: test
-	@./test
+	gcc -c $^ -o $@
 
 clean:
-	rm -f *.o
-	rm -f test
+	rm -f test $(OBJ_FILES)
